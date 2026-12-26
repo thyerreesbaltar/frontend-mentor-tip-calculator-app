@@ -26,6 +26,7 @@
   <div class="options-percentage">
     @for (percentage of buttonOptionPercentage(); track $index) {
     <button
+      translate="no"
       [ngClass]="{
         'button-percentage hover': true,
         selected: checkPecentageSelected(percentage)
