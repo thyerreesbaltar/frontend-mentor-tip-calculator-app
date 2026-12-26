@@ -40,18 +40,22 @@ export class HomePageComponent implements OnInit {
   constructor(private _formBuilder: FormBuilder) {}
 
   ngOnInit(): void {
-    this.tipForm.statusChanges.subscribe((status) => {
-      if (status === 'VALID') {
-        
+    this.tipForm.valueChanges.subscribe(() => {
+      if (this.tipForm.valid) {
         const { bill, selectTip, nbPeople } = this.tipForm.value;
 
         const valueResults = this.calcResults(
-          bill,
+          Number(bill),
           Number(selectTip),
-          nbPeople
+          Number(nbPeople)
         );
 
         this.formatResult(valueResults);
+      } else {
+        this.result.set({
+          tip: '$0.00',
+          amount: '$0.00',
+        });
       }
     });
   }
@@ -72,10 +76,9 @@ export class HomePageComponent implements OnInit {
 
     tip = formatCurrencyUSA(tip);
 
-    this.result.update((value) => {
-      value.amount = total;
-      value.tip = tip;
-      return value;
+    this.result.set({
+      tip,
+      amount: total,
     });
   }
 
